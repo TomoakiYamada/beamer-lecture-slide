@@ -1,0 +1,80 @@
+% ============================================================
+%  Lecture Notes 用 Beamer テンプレート（日本語対応版）
+%  ・装飾を省いたミニマルデザイン
+%  ・奇数スライド: 左上に講義名
+%  ・偶数スライド: 右上に講義者名
+%  ・余白を絞ってコンテンツ領域を最大化
+%
+%  コンパイル方法:
+%    upLaTeX
+% ============================================================
+\documentclass[
+  %aspectratio=169,       % 16:9（4:3にするなら削除）
+  dvipdfmx,               % 日本語対応
+  t,                      % コンテンツを上寄せ
+  10pt
+]{beamer}
+
+% ── 日本語フォント（\documentclass 直後・\input より前に置く） ──
+\usepackage[deluxe]{otf}           % 多ウェイト和文フォント
+\usepackage[haranoaji]{pxchfon}    % ヒラギノ ProN（macOS）
+% 他環境の場合は pxchfon のオプションを切り替える:
+%   \usepackage[yu-osx]{pxchfon}       % 游書体（macOS）
+%   \usepackage[ipaex]{pxchfon}        % IPAex（環境非依存）
+
+\input{my_preamble}
+
+
+% ============================================================
+\begin{document}
+
+% タイトルスライド（[plain] でヘッダーなし）
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ─── サンプル: 奇数スライド（左上に講義名） ─────────────────
+\begin{frame}{Two-Period Consumption/Saving Problem}
+  Consider a household that lives two periods $t\in\{0,1\}$,
+  faces no uncertainty, and solves:
+  \begin{align*}
+    & \max_{c_0,c_1}\; U(c_0,c_1) \\
+    & \quad \text{s.t.} \quad \\
+    c_0 + a_1 &= (1+R)a_0 + w_0,\quad \\
+    c_1 &= (1+R)a_1 + w_1.
+  \end{align*}
+  \begin{itemize}
+    \item $c_t$: consumption in period $t$
+    \item $a_t$: beginning-of-period assets
+    \item $R$: real interest rate;\; $w_t$: real wage
+  \end{itemize}
+\end{frame}
+
+% ─── サンプル: 偶数スライド（右上に講義者名） ───────────────
+\begin{frame}{The Intertemporal Budget Constraint}
+  Consolidating the two period budgets (and setting $a_2=0$):
+  \[
+    c_0 + \underbrace{\frac{1}{1+R}}_{=\,q_1/q_0} c_1
+    \;=\;
+    \underbrace{(1+R)a_0 + w_0 + \frac{w_1}{1+R}}_{=\,x_0}
+  \]
+  $x_0$: \emph{effective wealth} = financial wealth + human wealth.
+\end{frame}
+
+% ─── サンプル: 奇数スライド ──────────────────────────────────
+\begin{frame}{Euler Equation (CEIS Preferences)}
+  With $U(c)=\dfrac{c^{1-1/\theta}}{1-1/\theta}$ and discount factor $\beta=\frac{1}{1+\rho}$:
+  \[
+    \frac{c_{t+1}}{c_t} = \bigl[\beta(1+R_{t+1})\bigr]^{\theta}
+  \]
+  Log-linearised:
+  \[
+    \log c_{t+1} - \log c_t \;\approx\; \theta\,(R_{t+1}-\rho)
+  \]
+  \begin{itemize}
+    \item $\theta>0$: elasticity of intertemporal substitution (EIS)
+    \item $c$ grows iff $R>\rho$;\; faster growth when $\theta$ is larger
+  \end{itemize}
+\end{frame}
+
+\end{document}
